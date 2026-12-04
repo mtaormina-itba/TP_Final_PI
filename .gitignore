@@ -1,0 +1,8 @@
+.vscode/
+.idea/
+.DS_Store
+__MACOSX
+*.csv
+*.o
+*.exe
+*.pdf
