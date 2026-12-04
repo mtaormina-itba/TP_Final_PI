@@ -33,4 +33,3 @@ query 1:
 
 
 
-int demoraSU();
