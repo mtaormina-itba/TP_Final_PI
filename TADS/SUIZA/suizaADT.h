@@ -1,0 +1,36 @@
+
+/*
+query 1:
+
+    datos de estaciones de suiza:
+
+        - id_estacion: Identificador único de la estación (Entero)
+        - nombre_estacion: Nombre de la estación (String de hasta 30 caracteres)
+        - canton: Nombre del área geográfica (String de hasta 22 caracteres)
+        - latitud: Latitud de la estación (double)
+        - longitud: Longitud de la estación (double)
+
+    ejemplo de estructura:
+        id_estacion;nombre_estacion;canton;latitud;longitud
+    
+    datos de trenes de suiza:
+        - fecha: Fecha operativa en formato yyyy-MM-dd (String de 10 caracteres)
+        - id_tren: Identificador del tren (String de hasta 28 caracteres)
+        - id_estacion: Identificador de la estación del servicio (int)
+        - operador: Nombre del operador del servicio (String de hasta 45 caracteres)
+        - linea: Nombre de la línea del servicio (String de hasta 7 caracteres)
+        - llegada_prevista: Fecha y hora de la llegada prevista del servicio a la estación en formato yyyy-MM-dd HH:mm:ss (String de 19 caracteres)
+        - salida_prevista: Fecha y hora de la salida prevista del servicio desde la estación en formato yyyy-MM-dd HH:mm:ss (String de 19 caracteres)
+        - demora_llegada_s: Segundos de demora de la llegada del servicio a la estación (int). Si es negativo es porque llegó adelantado.
+        - demora_salida_s: Segundos de demora de la salida del servicio desde la estación (int). Si es negativo es porque salió adelantado.
+    
+    ejemplo de estructura:
+        fecha;id_tren;id_estacion;operador;linea;llegada_prevista;salida_prevista;demora_llegada_s;demora_salida_s
+    salida query 1:
+        - salida de ejemplo: estacion;area;demora_llegada;demora_salida
+*/  
+
+
+
+
+int demoraSU();
