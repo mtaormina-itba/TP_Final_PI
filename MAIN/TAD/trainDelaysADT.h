@@ -39,6 +39,9 @@ output:
 
 
 
+OKA OKA YA ENTENDI, hay que hacer que por estacion sepamos la suma total de todos los segundos de 
+    atrazo y de adelanto trenes que reicbe
+
 
 
 Query 1: Total de segundos de demora de llegada y salida por estación
@@ -55,6 +58,6 @@ También es posible que el valor en segundos sea cero.
 Nombre del archivo: query1.csv
 */
 
-
-typedef struct stationCDT * stationADT;
 typedef struct trainCDT * trainADT;
+typedef struct stationCDT * stationADT;
+

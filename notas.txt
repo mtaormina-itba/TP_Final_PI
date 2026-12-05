@@ -1,4 +1,9 @@
 4/12 armamos la idea base
-5/12 arme el reader 
+5/12 fran: arme el reader, empece a ver la estructura de los tads 
 6/12
 7/12
+
+
+to do:
+    completar los tads, aplicar el llamado a funcion dentro de los readers una vez que 
+    sepamos como se deben enviar los datos

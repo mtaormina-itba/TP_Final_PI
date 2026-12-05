@@ -5,11 +5,10 @@
 //ver si esto debe ser un tad tmb
 //expandir esta funcion para todos los csv, armo la base
 void reader_stations_CH(const char * path){
-    FILE * file=fopen(path , "r"); //este file debe ser por cada 
+    FILE * file=fopen(path , "r"); 
     char renglon[256];
     fgets(renglon, sizeof(renglon), file ); // al inicio lee el encabezado, lo descarto
     while(fgets(renglon, sizeof(renglon), file ) != NULL){
-
         int id_estacion             = atoi(strtok(renglon, ";"));
         char nombre_estacion[31];
         strcpy(nombre_estacion, (NULL, ";"));
@@ -31,8 +30,8 @@ void reader_trains_CH(const char * path){
         char id_tren[29];
         strcpy(id_tren, strtok(NULL, ";"));
         int id_estacion             = atoi(strtok(NULL, ";"));
-        char operador[46];
-        strcpy(operador, strtok(NULL, ";"));
+        char marca[46];
+        strcpy(marca, strtok(NULL, ";"));
         double linea[8];
         strcpy(linea, strtok(NULL, ";"));
         char llegada_prevista[20];
