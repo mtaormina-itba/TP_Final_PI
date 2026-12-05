@@ -1,2 +1,4 @@
-hola martin, estoy intentando armar el file reader que luego exportaria 
-si no me equivoco cada uno de los subtextos a su debido canal
+4/12 armamos la idea base
+5/12 arme el reader 
+6/12
+7/12
