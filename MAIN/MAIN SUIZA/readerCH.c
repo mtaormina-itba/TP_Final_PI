@@ -26,7 +26,7 @@ void reader_trains_CH(const char * path){
     char renglon[256];
     fgets(renglon, sizeof(renglon), file ); // al inicio lee el encabezado, lo descarto
     while(fgets(renglon, sizeof(renglon), file ) != NULL){
-        int fecha[11];
+        char fecha[11];
         strcpy(fecha, strtok(renglon, ";"));
         char id_tren[29];
         strcpy(id_tren, strtok(NULL, ";"));

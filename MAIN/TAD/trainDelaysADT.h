@@ -31,5 +31,30 @@ query 1:
 */  
 
 
+/*
+output: 
+    estacion;area;demora_llegada;demora_salida
 
 
+
+
+
+
+
+Query 1: Total de segundos de demora de llegada y salida por estación
+Donde cada línea de la salida contenga, separados por “;” la estación, el área geográfica de la estación, 
+el total de segundos de demora de llegada a la estación y el total de segundos de demora de salida 
+de la estación.
+
+En caso de que para una estación no existan servicios de trenes, esa fila no debe listarse.
+La información debe listarse ordenada en forma alfabética por estación.
+Los valores negativos de segundos de demora (los adelantos) compensan los atrasos, 
+entonces es posible que una estación 
+tenga un valor negativo de segundos tanto en la llegada como en la salida. 
+También es posible que el valor en segundos sea cero.
+Nombre del archivo: query1.csv
+*/
+
+
+typedef struct stationCDT * stationADT;
+typedef struct trainCDT * trainADT;
