@@ -1,0 +1,2 @@
+hola martin, estoy intentando armar el file reader que luego exportaria 
+si no me equivoco cada uno de los subtextos a su debido canal
