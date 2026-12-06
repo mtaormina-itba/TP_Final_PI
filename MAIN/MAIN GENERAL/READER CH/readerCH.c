@@ -40,6 +40,7 @@ void reader_trains_CH(const char * path){
         strcpy(salida_prevista, strtok(NULL, ";"));
         int demora_llegada_s = atoi(strtok(NULL, ";")); // negativo si llega antes
         int demora_salida_s = atoi(strtok(NULL, ";")); // negativo si sale antes
+        //enviar al tad los datos por funcion
 
     }
 
