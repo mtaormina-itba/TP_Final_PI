@@ -21,7 +21,7 @@ void reader_stations_CH(const char * path){
 }
 
 void reader_trains_CH(const char * path){
-    FILE* file = fopen(path , "r"); //este file debe ser por cada 
+    FILE* file=fopen(path , "r"); //este file debe ser por cada 
     char renglon[256];
     fgets(renglon, sizeof(renglon), file ); // al inicio lee el encabezado, lo descarto
     while(fgets(renglon, sizeof(renglon), file ) != NULL){
