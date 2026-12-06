@@ -1,5 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
+#include "readerCH.h"
 
 
 
@@ -9,15 +8,18 @@
 
 
 
-
+// 0: ./ejecutable
+// 1: primer input
+// 2: segundo input
+// count=3
 
 int main(int count, int paths[]){
-    if(count < 3){
+    if(count != 3){
         exit(1);
-        return NULL;
+        return 0;
     }
     reader_stations_CH(paths[1]);
-      reader_trains_CH(paths[2]);
-
+    reader_trains_CH(paths[2]);
 
 }
+

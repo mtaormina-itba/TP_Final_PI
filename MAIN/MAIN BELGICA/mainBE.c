@@ -1,11 +1,10 @@
-#include <stdio.h>
-#include <stdlib.h>
+#include "readerBE.h"
 
 
 //  paths tiene en 0 el ejecutable, 1 el path de stations y en 2 el patha trains
 //  recordar esto para cuando armamos el read
 int main(int count, int paths[]){
-    if(count < 3){
+    if(count != 3){
         exit(1);
         return NULL;
     }

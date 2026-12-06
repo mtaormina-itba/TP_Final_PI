@@ -31,7 +31,8 @@ struct trainCDT{
 
 */
 
-//el id del trene es un codigo alfanumerico, conviene utilizar una lista
+//el id del tren es un codigo alfanumerico, conviene utilizar una lista
+// el problema es que que sucede, tengo que ahcer los sub structs
 
 struct train{
     char * fecha;
