@@ -1,4 +1,5 @@
-
+#include <stdio.h>
+#include <stdlib.h>
 //seguro estan re mal todos los tads, pero para tener los datos que deben
 //contener en general
 
@@ -34,7 +35,7 @@ struct trainCDT{
 //el id del tren es un codigo alfanumerico, conviene utilizar una lista
 // el problema es que que sucede, tengo que ahcer los sub structs
 
-struct train{
+struct trains{
     char * fecha;
     char * id_tren;
     int id_estacion;
@@ -49,7 +50,9 @@ struct train{
 
 
 struct trainCDT{
-
+    struct trains train;
+    struct trains it;
+    size_t amount_of_trains
 };
 
 
@@ -72,6 +75,6 @@ typedef struct station * station_list;
 // una lista ordenada alfabeticamente por a partir del nombre de la estacion
 //ayudara al recorrerla al final para el output ya que debe estar alfabeticamente
 struct stationCDT{
-    station_list * station_vector;
-
+    station_list * stations;
+    size_t station_count;
 };
