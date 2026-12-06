@@ -38,21 +38,21 @@ struct trainCDT{
 struct trains{
     char * fecha;
     char * id_tren;
-    int id_estacion;
     char * marca;
     char * linea;
     char * llegada_prevista;
     char * salida_prevista;
     int demora_llegada_s;
     int demora_salida_s;
-    struct train *next
+    int id_estacion;
+    struct trains * next;
 };
 
 
 struct trainCDT{
-    struct trains train;
+    struct trains first;
     struct trains it;
-    size_t amount_of_trains
+    size_t amount_of_trains;
 };
 
 
