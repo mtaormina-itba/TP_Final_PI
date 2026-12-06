@@ -62,6 +62,7 @@ typedef struct trainCDT * trainADT;
 typedef struct stationCDT * stationADT;
 
 stationADT new_station(void);
+
 int add_station(stationADT station, int id_estacion, char * nombre_estacion, char * area, char * identificador_area, char * nombre_area, double latitud, double longitud);
 
 

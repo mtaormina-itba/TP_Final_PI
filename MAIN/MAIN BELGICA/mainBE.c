@@ -9,7 +9,7 @@ int main(int count, int paths[]){
         return NULL;
     }
     reader_stations_BE(paths[1]);
-      reader_trains_BE(paths[2]);
+    reader_trains_BE(paths[2]);
 
 
 }

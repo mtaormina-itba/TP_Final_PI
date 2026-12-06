@@ -6,7 +6,7 @@
 //ver si esto debe ser un tad tmb
 //expandir esta funcion para todos los csv, armo la base
 void reader_stations_BE(const char * path){
-    FILE * file=fopen(path , "r");
+    FILE * file = fopen(path , "r");
     char renglon[256];
     fgets(renglon, sizeof(renglon), file ); // al inicio lee el encabezado, lo descarto
     while(fgets(renglon, sizeof(renglon), file ) != NULL){
