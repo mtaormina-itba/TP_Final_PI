@@ -4,28 +4,39 @@
     #error "Falta definir el pais: compilar con -DBE o -DCH"
 #endif
 
+#include <stdio.h>
+#include <stdlib.h>
+
 #if defined (BE)
     #include "readerBE.h"
+    #define READ_STATIONS reader_stations_BE
+    #define READ_TRAINS reader_trains_BE
 
 #else
     #include "readerCH.h"
+    #define READ_STATIONS reader_stations_CH
+    #define READ_TRAINS reader_trains_CH
 #endif
 
-//  paths tiene en 0 el ejecutable, 1 el path de stations, 2 el path a trains,
-//  3 inicio de años, 4 fin de años
-//  recordar esto para cuando armamos el read
+
+
+
 int main(int count, char * paths[]){
-    if(count < 3 || count > 5){
-        exit(1);
+    if (count != 3){
+        fprintf(stderr, "Error: Metodo de uso: ejecutable estaciones.csv trenes.csv\n");
+        return 1;
     }
 
-    #if defined (BE)
-        reader_stations_BE(paths[1]);
-        reader_trains_BE(paths[2]);
+    stationADT station = new_station();
+    if (station == NULL){
+        fprintf(stderr, "Error: No hay memoria\n");
+        return 1;
+    }
 
-    #else
-        reader_stations_CH(paths[1]);
-        reader_trains_CH(paths[2]);
-    #endif
-
+    int ok = READ_STATIONS(paths[1], station) && READ_TRAINS(paths[2], station);
+    if (!ok){
+        fprintf(stderr, "Error: No se pudieron procesar los archivos\n");
+    }
+    free_station(station);
+    return !ok;
 }

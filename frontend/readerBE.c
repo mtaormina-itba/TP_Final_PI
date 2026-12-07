@@ -1,5 +1,7 @@
 #include "readerBE.h"
-
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 //ver si esto debe ser un tad tmb
 //expandir esta funcion para todos los csv, armo la base
