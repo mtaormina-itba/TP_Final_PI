@@ -1,6 +1,3 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #include "trainDelaysADT.h"
 //seguro estan re mal todos los tads, pero para tener los datos que deben
 //contener en general
@@ -44,6 +41,9 @@ struct stationCDT{
     size_t station_used;
 };
 
+stationADT new_station(void){
+    
+}
 
 
 

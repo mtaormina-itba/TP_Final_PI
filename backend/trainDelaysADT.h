@@ -1,3 +1,7 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
 //query 1: devover en un .csv de forma alfabetica las estaciones con tiempo de demora 
 typedef struct query1CDT * query1ADT;
 typedef struct stationCDT * stationADT;
@@ -12,9 +16,6 @@ void free_station(stationADT station);
 
 // csv tren: tren->id de estacion, segundos -> paso la id a la estacion, 
 // saco el nombre, el area y luego se la envio a add_to_query1 para que la guarde en la lista
-
-char * train_get_name(int estacion_id, int departure_delay, int arrival_delay);
-char * train_get_area(int estacion_id, int departure_delay, int arrival_delay);
 
 void add_to_query1(query1ADT query1, stationADT station , int id, int departure_delay, int arrival_delay);
 char * query1_to_string(query1ADT list);
