@@ -7,7 +7,7 @@ query1ADT new_query1(void);
 
 
 
-int add_station(stationADT station, int id_estacion, char * nombre_estacion, char * area, char * identificador_area, char * nombre_area, double latitud, double longitud);
+int add_station(stationADT station, size_t id_estacion, char * nombre_estacion, char * area, double latitud, double longitud);
 void free_station(stationADT station);
 
 // csv tren: tren->id de estacion, segundos -> paso la id a la estacion, 
@@ -16,6 +16,6 @@ void free_station(stationADT station);
 char * train_get_name(int estacion_id, int departure_delay, int arrival_delay);
 char * train_get_area(int estacion_id, int departure_delay, int arrival_delay);
 
-void add_to_query1(query1ADT query1, char * nombre_estacion, char* area ,int departure_delay, int arrival_delay);
+void add_to_query1(query1ADT query1, stationADT station , int id, int departure_delay, int arrival_delay);
 char * query1_to_string(query1ADT list);
 
