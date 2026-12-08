@@ -9,13 +9,14 @@ struct station{
     size_t id;
     char * name;
     char * area;
-    long arrival_delay;
-    long departure_delay;
+    long long arrival_delay;
+    long long departure_delay;
     size_t services;
 };
 
 
-//un vector indexado a partir de la id ya que el tren solo tiene la id
+//un vector ordenado a partir de la id ya que el tren solo tiene la id, la menor id en 0, 
+//la siguiente menor en 1 etc etc luego de ser sorteado
 struct stationCDT{
     struct station * stations;
     size_t count;  // estaciones cargadas
@@ -30,7 +31,9 @@ stationADT new_station(void){
 
 
 int add_station(stationADT station, size_t id, const char * name, const char * area){
-
+    if(station==NULL || name==NULL || area==NULL){
+        return 0;
+    }
     if (station->count == station->capacity){
         struct station * aux = realloc(station->stations, (station->capacity + BLOQUE) * sizeof(struct station));
         if (aux == NULL){
@@ -62,7 +65,9 @@ int add_station(stationADT station, size_t id, const char * name, const char * a
 }
 
 void free_station(stationADT station){
-    
+    if(station==NULL){
+        return;
+    }
     for(size_t i = 0; i < station->count; i++){
         free(station->stations[i].area);
         free(station->stations[i].name);
@@ -70,4 +75,48 @@ void free_station(stationADT station){
     free(station->stations);
     free(station);
 }
+
+//funcion compare para qsort y bsearch
+static int compare_by_id(const void *a, const void *b) {
+    const struct station *s1 = a;
+    const struct station *s2 = b;
+    if (s1->id > s2->id)
+        return 1;
+    if (s1->id < s2->id)
+        return -1;
+    return 0;
+}
+
+
+static void sorter(stationADT station){
+    
+    if(station->count>0){
+        qsort(station->stations, station->count, sizeof(struct station), compare_by_id);
+    }
+    station->sorted=1;
+}
+
+
+
+
+ int searcher_and_placer_id(stationADT station, size_t id, long long arrival_delay, long long departure_delay){
+    if(station==NULL || station->count==0){
+        return 0;
+    }
+    if(station->sorted==0){
+        sorter(station);
+    }
+    struct station key;
+    key.id=id;
+    struct station * aux;
+    aux = bsearch(&key, station->stations, station->count, sizeof(struct station), compare_by_id);
+    if(aux==NULL){
+        return 0;
+    }
+    aux->arrival_delay+=arrival_delay;
+    aux->departure_delay+=departure_delay;
+    aux->services++;
+    return 1;
+}
+
 

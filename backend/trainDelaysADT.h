@@ -1,16 +1,23 @@
 #ifndef TRAIN_DELAYS_ADT_H
 #define TRAIN_DELAYS_ADT_H
 
-#include <stdlib.h>
+#include <stddef.h>   // size_t
 
+// Tipo opaco: el front solo maneja el puntero, no ve los campos
 typedef struct stationCDT * stationADT;
 
+// Crea un TAD vacío. Devuelve NULL si no hay memoria.
 stationADT new_station(void);
 
-// Agrega una estación. Precondición: el id no fue agregado antes.
-// Retorna 1 si pudo, 0 si no hay memoria.
+// Agrega una estación (copia name y area).
+// Devuelve 1 si la agregó, 0 si falló (memoria o parámetros NULL).
 int add_station(stationADT station, size_t id, const char * name, const char * area);
 
+// Suma las demoras de un viaje a la estación con ese id.
+// Devuelve 1 si la estación existe, 0 si no (el viaje se ignora).
+int searcher_and_placer_id(stationADT station, size_t id, long long arrival_delay, long long departure_delay);
+
+// Libera todo. Acepta NULL.
 void free_station(stationADT station);
 
 #endif
