@@ -17,11 +17,14 @@ struct station{
 
 //un vector ordenado a partir de la id ya que el tren solo tiene la id, la menor id en 0, 
 //la siguiente menor en 1 etc etc luego de ser sorteado
+//ordena el vector con id por qsort para guardar los datos, luego los ordena alfabeticamente para hacer el q1
 struct stationCDT{
     struct station * stations;
+    size_t index_iterator;
     size_t count;  // estaciones cargadas
     size_t capacity; // lugares reservados
-    int sorted; // ordenado por id
+    int sorted_by_id; // ordenado por id
+    int sorted_by_name;
 };
 
 stationADT new_station(void){
@@ -60,7 +63,8 @@ int add_station(stationADT station, size_t id, const char * name, const char * a
     new->services = 0;
 
     station->count++;
-    station->sorted = 0;
+    station->sorted_by_id = 0;
+    station->sorted_by_name=0;
     return 1;
 }
 
@@ -78,12 +82,9 @@ void free_station(stationADT station){
 
 //funcion compare para qsort y bsearch
 static int compare_by_id(const void *a, const void *b) {
-    const struct station *s1 = a;
-    const struct station *s2 = b;
-    if (s1->id > s2->id)
-        return 1;
-    if (s1->id < s2->id)
-        return -1;
+    const struct station *s1 = a, *s2 = b;
+    if (s1->id > s2->id) return 1;
+    if (s1->id < s2->id) return -1;
     return 0;
 }
 
@@ -93,17 +94,18 @@ static void sorter(stationADT station){
     if(station->count>0){
         qsort(station->stations, station->count, sizeof(struct station), compare_by_id);
     }
-    station->sorted=1;
+    station->sorted_by_id=1;
+    station->sorted_by_name=0;
 }
 
 
 
 
- int searcher_and_placer_id(stationADT station, size_t id, long long arrival_delay, long long departure_delay){
+ int add_delays(stationADT station, size_t id, long long arrival_delay, long long departure_delay){
     if(station==NULL || station->count==0){
         return 0;
     }
-    if(station->sorted==0){
+    if(station->sorted_by_id==0){
         sorter(station);
     }
     struct station key;
@@ -118,5 +120,64 @@ static void sorter(stationADT station){
     aux->services++;
     return 1;
 }
+
+
+
+
+static int compare_by_name(const void *a, const void *b) {
+    const struct station *s1 = a, *s2 = b;
+    return strcmp(s1->name, s2->name);
+}
+
+static void skip_services_0(stationADT station){
+    while(station->index_iterator<station->count && station->stations[station->index_iterator].services==0 ){
+        station->index_iterator+=1;
+    }
+}
+
+void to_begin_q1(stationADT station){
+    if(station==NULL){
+        return;
+    }
+    if(station->count>0){
+        qsort(station->stations, station->count, sizeof(struct station), compare_by_name);
+    }
+    skip_services_0(station);
+    station->sorted_by_id=0;
+    station->sorted_by_name=1;
+    station->index_iterator=0;
+
+}
+
+
+int has_next_q1(stationADT station){
+    if(station==NULL){
+        return 0;
+    }
+    if(station->index_iterator>=station->count){
+        return 0;
+    }
+    return 1;
+    
+}
+
+
+int next(stationADT station){
+    if(has_next_q1(station)){
+        //aqui se insertan todos los datos para el csv para el html;
+        station->index_iterator+=1;
+        return 1;
+    }
+    return 0;
+
+}
+
+
+
+
+
+
+
+
 
 

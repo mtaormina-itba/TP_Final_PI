@@ -1,7 +1,14 @@
 #ifndef TRAIN_DELAYS_ADT_H
 #define TRAIN_DELAYS_ADT_H
 
-#include <stddef.h>   // size_t
+#include <stdlib.h>   // size_t
+
+struct q1_row{
+    const char * name;
+    const char * area;
+    long long arrival_delay;
+    long long departure_delay;
+};
 
 // Tipo opaco: el front solo maneja el puntero, no ve los campos
 typedef struct stationCDT * stationADT;
@@ -15,9 +22,18 @@ int add_station(stationADT station, size_t id, const char * name, const char * a
 
 // Suma las demoras de un viaje a la estación con ese id.
 // Devuelve 1 si la estación existe, 0 si no (el viaje se ignora).
-int searcher_and_placer_id(stationADT station, size_t id, long long arrival_delay, long long departure_delay);
+int add_delays(stationADT station, size_t id, long long arrival_delay, long long departure_delay);
 
 // Libera todo. Acepta NULL.
 void free_station(stationADT station);
+
+// Ordena por nombre y se posiciona al principio
+void to_begin_q1(stationADT station);
+
+// Devuelve 1 si quedan filas, 0 si no
+int has_next_q1(stationADT station);
+
+// Devuelve la fila actual y avanza. Precondición: has_next_q1 dio 1
+struct q1_row next_q1(stationADT station);
 
 #endif
