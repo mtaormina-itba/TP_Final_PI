@@ -18,7 +18,21 @@
     #define READ_TRAINS reader_trains_CH
 #endif
 
+static int write_query_1(stationADT station){
 
+    FILE * file = fopen("query1.csv", "w");
+    if (file == NULL){
+        return 0;
+    }
+    fprintf(file, "estacion;area;demora_llegada;demora_salida\n");
+    to_begin_q1(station);
+    while(has_next_q1(station)){
+        struct q1_row row = next_q1(station);
+        fprintf(file, "%s;%s;%lld;%lld\n", row.name, row.area, row.arrival_delay, row.departure_delay);
+    }
+    fclose(file);
+    return 1;
+}
 
 
 int main(int count, char * paths[]){
@@ -37,6 +51,11 @@ int main(int count, char * paths[]){
     if (!ok){
         fprintf(stderr, "Error: No se pudieron procesar los archivos\n");
     }
+
+    if (ok){
+        ok = write_query_1(station);
+    }
+
     free_station(station);
     return !ok;
 }
