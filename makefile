@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -pedantic -std=c23 -Wall -Wextra -fsanitize=address -g -Ibackend -Ifrontend -Ifrontend/CTABLE
 
-BACKEND = backend/trainDelaysADT.c
+BACKEND = backend/stationsADT.c
 
 CTABLE = frontend/CTABLE/htmlTable.c
 

@@ -19,14 +19,12 @@ struct q2_row{
 };
 
 struct q3_row{
-    char *operador;
-    char* linea;
-    size_t estacion;
-    char *tren;
-    char* llegada; // fecha dd/mm/yyyy hh//mm//ss
+    const char * operador;
+    const char * linea;
+    const char * estacion;
+    const char * tren;
+    const char * llegada;   // "DD/MM/YYYY HH:MM:SS"
     long long demora;
-
-
 };
 
 

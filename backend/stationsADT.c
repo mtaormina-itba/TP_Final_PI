@@ -1,8 +1,27 @@
 #include <stdlib.h>
 #include <string.h>
-#include "trainDelaysADT.h"
+#include "stationsADT.h"
 
 #define BLOQUE 100
+
+
+
+struct most_delayed{
+    char * operador;
+    char * linea;
+    char * estacion;
+    char * tren;
+    char * llegada;         // "DD/MM/YYYY HH:MM:SS"
+    long long demora;
+    int fecha_operativa;    // yyyymmdd, solo para desempatar
+    struct most_delayed * next;
+    // Demora de llegada: gana la mayor. Si es <= 0, el servicio ni compite.
+    // Estación: gana el nombre menor alfabéticamente (strcmp < 0).
+    // Tren: gana el identificador menor alfabéticamente (strcmp < 0).
+    // Fecha operativa: gana la más reciente, o sea, la mayor.
+};
+
+typedef struct most_delayed* delayed_list;
 
 
 struct station{
