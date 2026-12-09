@@ -14,23 +14,71 @@ struct station{
     size_t services;
 };
 
+struct delays_count{
+    int early;
+    int in_time;
+    int late;
+};
+
+
+struct areas{
+    char * nombre_area;
+    struct delays_count *horas; // horas[24]
+    struct areas* next;
+};
+
+typedef struct areas* lista_areas;
+
 
 //un vector ordenado a partir de la id ya que el tren solo tiene la id, la menor id en 0, 
 //la siguiente menor en 1 etc etc luego de ser sorteado
 //ordena el vector con id por qsort para guardar los datos, luego los ordena alfabeticamente para hacer el q1
 struct stationCDT{
     struct station * stations;
+    lista_areas areas;
     size_t index_iterator;
     size_t count;  // estaciones cargadas
     size_t capacity; // lugares reservados
     int sorted_by_id; // ordenado por id
-    int sorted_by_name;
+    int sorted_by_name; //si esta ordenado por nombre
 };
 
 stationADT new_station(void){
     
     return calloc(1, sizeof(struct stationCDT));
 }
+
+
+
+static lista_areas add_area_rec(lista_areas areas, const char* area_name, int *ok){
+    int c=0;
+    if(areas == NULL || ( c = strcmp(areas->nombre_area, area_name) ) > 0){
+        lista_areas aux=calloc(1, sizeof(struct areas));
+        if(aux==NULL){
+            return areas;
+        }
+        aux->nombre_area=strdup(area_name);
+        aux->horas=calloc(24, sizeof(struct delays_count));
+        if(aux->horas==NULL || aux->nombre_area==NULL){
+            free(aux->horas);
+            free(aux->nombre_area);
+            free(aux);
+            return areas;
+        }
+        *ok=1;
+        aux->next=areas;
+        return aux;
+    }
+    if(c==0){
+        *ok=1;
+        return areas;
+    }
+    areas->next=add_area_rec(areas->next, area_name, ok);
+    return areas;
+}
+
+
+
 
 int add_station(stationADT station, size_t id, const char * name, const char * area){
     if(station == NULL || name == NULL || area == NULL){
@@ -60,11 +108,30 @@ int add_station(stationADT station, size_t id, const char * name, const char * a
     new->arrival_delay = 0;
     new->departure_delay = 0;
     new->services = 0;
-
+    int ok=0;
+    station->areas=add_area_rec(station->areas, area, &ok);
+    if(!ok){
+        free(name_copy);
+        free(area_copy);
+        return 0;
+    }
     station->count++;
     station->sorted_by_id = 0;
     station->sorted_by_name = 0;
     return 1;
+}
+
+
+
+
+static void free_rec(lista_areas area){
+    if(area==NULL){
+        return;
+    }
+    free_rec(area->next);
+    free(area->horas);
+    free(area->nombre_area);
+    free(area);
 }
 
 void free_station(stationADT station){
@@ -75,6 +142,7 @@ void free_station(stationADT station){
         free(station->stations[i].area);
         free(station->stations[i].name);
     }
+    free_rec(station->areas);
     free(station->stations);
     free(station);
 }
@@ -96,8 +164,22 @@ static void sorter(stationADT station){
     station->sorted_by_name = 0;
 }
 
- int add_delays(stationADT station, size_t id, long long arrival_delay, long long departure_delay){
-    if(station == NULL || station->count == 0){
+static void add_delays_q2_rec(lista_areas area, const char * nombre_area, long long arrival_delay, int hora){
+    int c;
+    if(area==NULL || (c=strcmp(area->nombre_area, nombre_area))>0){
+        return;
+    }
+    if(c==0){
+        area->horas[hora].early+= ( arrival_delay<0 );
+        area->horas[hora].in_time+= ( arrival_delay==0 );
+        area->horas[hora].late+= ( arrival_delay>0 );
+        return;
+    }
+    add_delays_q2_rec(area->next, nombre_area, arrival_delay, hora);
+}
+
+ int add_delays(stationADT station, size_t id, long long arrival_delay, long long departure_delay, int hora){
+    if(station == NULL || station->count == 0 || (hora < 0 || hora >= 24)){
         return 0;
     }
     if(station->sorted_by_id == 0){
@@ -113,6 +195,8 @@ static void sorter(stationADT station){
     aux->arrival_delay += arrival_delay;
     aux->departure_delay += departure_delay;
     aux->services++;
+
+    add_delays_q2_rec(station->areas, aux->area, arrival_delay, hora);
     return 1;
 }
 
@@ -120,6 +204,8 @@ static int compare_by_name(const void *a, const void *b) {
     const struct station *s1 = a, *s2 = b;
     return strcmp(s1->name, s2->name);
 }
+
+
 
 static void skip_services_0(stationADT station){
     while(station->index_iterator<station->count && station->stations[station->index_iterator].services == 0){
@@ -163,6 +249,10 @@ struct q1_row next_q1(stationADT station){
     skip_services_0(station);
     return row;
 }
+
+
+
+
 
 
 

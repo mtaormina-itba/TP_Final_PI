@@ -1,11 +1,11 @@
 #ifndef TRAIN_DELAYS_ADT_H
 #define TRAIN_DELAYS_ADT_H
 
-#include <stdlib.h>   // size_t
+#include <stdlib.h> 
 
 struct q1_row{
     const char * name;
-    const char * area;
+    const char * area; 
     long long arrival_delay;
     long long departure_delay;
 };
@@ -22,7 +22,7 @@ int add_station(stationADT station, size_t id, const char * name, const char * a
 
 // Suma las demoras de un viaje a la estación con ese id.
 // Devuelve 1 si la estación existe, 0 si no (el viaje se ignora).
-int add_delays(stationADT station, size_t id, long long arrival_delay, long long departure_delay);
+int add_delays(stationADT station, size_t id, long long arrival_delay, long long departure_delay, int hora);
 
 // Libera todo. Acepta NULL.
 void free_station(stationADT station);
