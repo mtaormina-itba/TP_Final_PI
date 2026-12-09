@@ -108,9 +108,15 @@ int main(int count, char * paths[]){
 
     if (ok){
         ok = write_query_1(station);
+        if (!ok){
+            fprintf(stderr, "Error: No se pudo procesar el query 1\n");
+        }
     }
     if (ok){
         ok = write_query_2(station);
+        if (!ok){
+            fprintf(stderr, "Error: No se pudo procesar el query 2\n");
+        }
     }
 
     free_station(station);

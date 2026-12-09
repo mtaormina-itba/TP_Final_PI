@@ -40,12 +40,8 @@ int reader_trains_CH(const char * path, stationADT station){
         strtok(NULL, ";");   // salida prevista, no se usa
         int demora_llegada = atoi(strtok(NULL, ";"));
         int demora_salida = atoi(strtok(NULL, ";"));
-        char * fecha_llegada=strtok(llegada_prevista, " ");
-        int hora=atoit(strtok(NULL, ":"));
-        int fecha_año=atoi(strtok(fecha_llegada, "-"));
-        int fecha_mes=atoi(strtok(fecha_llegada, "-"));
-        int fecha_dia=atoi(strtok(fecha_llegada, " "));
-
+        char * espacio = strchr(llegada_prevista, ' ');
+        int hora = (espacio != NULL)? atoi(espacio + 1) : 0;
         add_delays(station, id_estacion, demora_llegada, demora_salida, hora);
     }
     fclose(file);

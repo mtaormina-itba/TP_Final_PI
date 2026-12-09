@@ -21,7 +21,7 @@ struct most_delayed{
     // Fecha operativa: gana la más reciente, o sea, la mayor.
 };
 
-typedef struct most_delayed* delayed_list;
+typedef struct most_delayed * delayed_list;
 
 
 struct station{
@@ -72,29 +72,29 @@ stationADT new_station(void){
 
 
 static lista_areas add_area_rec(lista_areas areas, const char* area_name, int *ok){
-    int c=0;
-    if(areas == NULL || ( c = strcmp(areas->nombre_area, area_name) ) > 0){
-        lista_areas aux=calloc(1, sizeof(struct areas));
-        if(aux==NULL){
+    int c = 0;
+    if(areas == NULL || (c = strcmp(areas->nombre_area, area_name)) > 0){
+        lista_areas aux = calloc(1, sizeof(struct areas));
+        if(aux == NULL){
             return areas;
         }
-        aux->nombre_area=strdup(area_name);
-        aux->horas=calloc(24, sizeof(struct delays_count));
-        if(aux->horas==NULL || aux->nombre_area==NULL){
+        aux->nombre_area = strdup(area_name);
+        aux->horas = calloc(24, sizeof(struct delays_count));
+        if(aux->horas == NULL || aux->nombre_area == NULL){
             free(aux->horas);
             free(aux->nombre_area);
             free(aux);
             return areas;
         }
-        *ok=1;
-        aux->next=areas;
+        *ok = 1;
+        aux->next = areas;
         return aux;
     }
-    if(c==0){
-        *ok=1;
+    if(c == 0){
+        *ok = 1;
         return areas;
     }
-    areas->next=add_area_rec(areas->next, area_name, ok);
+    areas->next = add_area_rec(areas->next, area_name, ok);
     return areas;
 }
 
@@ -129,8 +129,8 @@ int add_station(stationADT station, size_t id, const char * name, const char * a
     new->arrival_delay = 0;
     new->departure_delay = 0;
     new->services = 0;
-    int ok=0;
-    station->areas=add_area_rec(station->areas, area, &ok);
+    int ok = 0;
+    station->areas = add_area_rec(station->areas, area, &ok);
     if(!ok){
         free(name_copy);
         free(area_copy);
@@ -146,7 +146,7 @@ int add_station(stationADT station, size_t id, const char * name, const char * a
 
 
 static void free_rec(lista_areas area){
-    if(area==NULL){
+    if(area == NULL){
         return;
     }
     free_rec(area->next);
@@ -186,14 +186,15 @@ static void sorter(stationADT station){
 }
 
 static void add_delays_q2_rec(lista_areas area, const char * nombre_area, long long arrival_delay, int hora){
-    int c;
-    if(area==NULL || (c=strcmp(area->nombre_area, nombre_area))>0){
+    
+    int c = 0;
+    if(area == NULL || (c = strcmp(area->nombre_area, nombre_area)) > 0){
         return;
     }
-    if(c==0){
-        area->horas[hora].early+= ( arrival_delay<0 );
-        area->horas[hora].in_time+= ( arrival_delay==0 );
-        area->horas[hora].late+= ( arrival_delay>0 );
+    if(c == 0){
+        area->horas[hora].early += (arrival_delay < 0);
+        area->horas[hora].in_time += (arrival_delay == 0);
+        area->horas[hora].late += (arrival_delay > 0);
         return;
     }
     add_delays_q2_rec(area->next, nombre_area, arrival_delay, hora);
@@ -306,15 +307,4 @@ struct q2_row next_q2(stationADT station){
     }
     return row;
 }
-
-
-
-
-
-
-
-
-
-
-
 
