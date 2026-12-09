@@ -19,21 +19,36 @@
     #define READ_TRAINS reader_trains_CH
 #endif
 
+
+
+// Abre el CSV y escribe el header. Si algo falla, cierra la tabla y devuelve NULL.
+static FILE * open_query(const char * csv_name, const char * header, htmlTable table){
+    if (table == NULL){
+        return NULL;
+    }
+    FILE * file = fopen(csv_name, "w");
+    if (file == NULL){
+        closeHTMLTable(table);
+        return NULL;
+    }
+    fprintf(file, "%s\n", header);
+    return file;
+}
+
+static void close_query(FILE * file, htmlTable table){
+    closeHTMLTable(table);
+    fclose(file);
+}
+
+
 static int write_query_1(stationADT station){
 
-    FILE * file = fopen("query1.csv", "w");
+
+    htmlTable table = newTable("query1.html", 4, "estacion", "area", "demora_llegada", "demora_salida");
+     FILE * file = open_query("query1.csv", "estacion;area;demora_llegada;demora_salida", table);
     if (file == NULL){
         return 0;
     }
-
-    htmlTable table = newTable("query1.html", 4, "estacion", "area", "demora_llegada", "demora_salida");
-
-    if (table == NULL){
-        fclose(file);
-        return 0;
-    }
-
-    fprintf(file, "estacion;area;demora_llegada;demora_salida\n");
     
     to_begin_q1(station);
     while(has_next_q1(station)){
@@ -45,8 +60,31 @@ static int write_query_1(stationADT station){
         addHTMLRow(table, row.name, row.area, arrival, departure);
     }
 
-    closeHTMLTable(table);
-    fclose(file);
+    close_query(file, table);
+    return 1;
+}
+
+static int write_query_2(stationADT station){
+
+
+    htmlTable table = newTable("query2.html", 5, "area", "hora", "adelantadas", "puntuales", "demoradas");
+    FILE * file = open_query("query2.csv", "area;hora;adelantadas;puntuales;demoradas", table);
+    if(file==NULL){
+        return 0;
+    }
+    to_begin_q2(station);
+    while(has_next_q2(station)){
+        struct q2_row row = next_q2(station);
+        char hora[12], early[12], in_time[12], late[12];
+        snprintf(hora, sizeof(hora), "%d", row.hora);
+        snprintf(early, sizeof(early), "%d", row.early);
+        snprintf(in_time, sizeof(in_time), "%d", row.in_time);
+        snprintf(late, sizeof(late), "%d", row.late);
+        fprintf(file, "%s;%s;%s;%s;%s\n", row.area, hora, early, in_time, late);
+        addHTMLRow(table, row.area, hora, early, in_time, late);
+    }
+
+    close_query(file, table);
     return 1;
 }
 
@@ -70,6 +108,9 @@ int main(int count, char * paths[]){
 
     if (ok){
         ok = write_query_1(station);
+    }
+    if (ok){
+        ok = write_query_2(station);
     }
 
     free_station(station);

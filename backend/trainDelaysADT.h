@@ -10,6 +10,15 @@ struct q1_row{
     long long departure_delay;
 };
 
+struct q2_row{
+    const char * area;   
+    int hora;            
+    int early;           
+    int in_time;         
+    int late;            
+};
+
+
 // Tipo opaco: el front solo maneja el puntero, no ve los campos
 typedef struct stationCDT * stationADT;
 
@@ -35,5 +44,14 @@ int has_next_q1(stationADT station);
 
 // Devuelve la fila actual y avanza. Precondición: has_next_q1 dio 1
 struct q1_row next_q1(stationADT station);
+
+
+
+// Se posiciona en la primera área (orden alfabético), hora 0
+void to_begin_q2(stationADT station);
+// 1 si quedan filas, 0 si no
+int has_next_q2(stationADT station);
+// Devuelve (área, hora) actual y avanza; 24 filas por área. Sin filas: devuelve {0}
+struct q2_row next_q2(stationADT station);
 
 #endif

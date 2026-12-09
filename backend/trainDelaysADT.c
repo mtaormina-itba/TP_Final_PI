@@ -36,7 +36,9 @@ typedef struct areas* lista_areas;
 struct stationCDT{
     struct station * stations;
     lista_areas areas;
-    size_t index_iterator;
+    lista_areas q2_iterator;
+    int q2_hora;
+    size_t indexq1_iterator;
     size_t count;  // estaciones cargadas
     size_t capacity; // lugares reservados
     int sorted_by_id; // ordenado por id
@@ -208,8 +210,8 @@ static int compare_by_name(const void *a, const void *b) {
 
 
 static void skip_services_0(stationADT station){
-    while(station->index_iterator<station->count && station->stations[station->index_iterator].services == 0){
-        station->index_iterator += 1;
+    while(station->indexq1_iterator<station->count && station->stations[station->indexq1_iterator].services == 0){
+        station->indexq1_iterator += 1;
     }
 }
 
@@ -223,13 +225,13 @@ void to_begin_q1(stationADT station){
    
     station->sorted_by_id = 0;
     station->sorted_by_name = 1;
-    station->index_iterator = 0;
+    station->indexq1_iterator = 0;
     skip_services_0(station);
 }
 
 int has_next_q1(stationADT station){
     
-    return station != NULL && station->index_iterator < station->count;
+    return station != NULL && station->indexq1_iterator < station->count;
 }
 
 struct q1_row next_q1(stationADT station){
@@ -239,7 +241,7 @@ struct q1_row next_q1(stationADT station){
         return row;
     }
 
-    struct station * current = &station->stations[station->index_iterator++];
+    struct station * current = &station->stations[station->indexq1_iterator++];
     struct q1_row row = {
         .name = current->name,
         .area = current->area,
@@ -251,6 +253,40 @@ struct q1_row next_q1(stationADT station){
 }
 
 
+
+void to_begin_q2(stationADT station){
+    if(station == NULL){
+        return;
+    }
+    station->q2_iterator = station->areas;
+    station->q2_hora = 0;
+}
+
+int has_next_q2(stationADT station){
+    return station !=NULL && station->q2_iterator!=NULL;
+}
+
+struct q2_row next_q2(stationADT station){
+    if(!has_next_q2(station)){
+        struct q2_row row = {0};
+        return row;
+    }
+    lista_areas current = station->q2_iterator;
+    int h = station->q2_hora;
+    struct q2_row row = {
+        .area = current->nombre_area,
+        .hora = h,
+        .early = current->horas[h].early,
+        .in_time = current->horas[h].in_time,
+        .late = current->horas[h].late
+    };
+    station->q2_hora++;
+    if(station->q2_hora == 24){
+        station->q2_iterator = current->next;
+        station->q2_hora = 0;
+    }
+    return row;
+}
 
 
 
