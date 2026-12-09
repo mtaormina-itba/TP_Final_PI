@@ -18,6 +18,17 @@ struct q2_row{
     int late;            
 };
 
+struct q3_row{
+    char *operador;
+    char* linea;
+    size_t estacion;
+    char *tren;
+    char* llegada; // fecha dd/mm/yyyy hh//mm//ss
+    long long demora;
+
+
+};
+
 
 // Tipo opaco: el front solo maneja el puntero, no ve los campos
 typedef struct stationCDT * stationADT;
