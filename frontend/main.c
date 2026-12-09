@@ -6,6 +6,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include "htmlTable.h"
 
 #if defined (BE)
     #include "readerBE.h"
@@ -24,12 +25,27 @@ static int write_query_1(stationADT station){
     if (file == NULL){
         return 0;
     }
+
+    htmlTable table = newTable("query1.html", 4, "estacion", "area", "demora_llegada", "demora_salida");
+
+    if (table == NULL){
+        fclose(file);
+        return 0;
+    }
+
     fprintf(file, "estacion;area;demora_llegada;demora_salida\n");
+    
     to_begin_q1(station);
     while(has_next_q1(station)){
         struct q1_row row = next_q1(station);
-        fprintf(file, "%s;%s;%lld;%lld\n", row.name, row.area, row.arrival_delay, row.departure_delay);
+        char arrival[24], departure[24];
+        snprintf(arrival, sizeof(arrival), "%lld", row.arrival_delay);
+        snprintf(departure, sizeof(departure), "%lld", row.departure_delay);
+        fprintf(file, "%s;%s;%s;%s\n", row.name, row.area, arrival, departure);
+        addHTMLRow(table, row.name, row.area, arrival, departure);
     }
+
+    closeHTMLTable(table);
     fclose(file);
     return 1;
 }
