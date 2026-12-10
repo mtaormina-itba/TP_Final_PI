@@ -44,7 +44,7 @@ int reader_trains_BE(const char * path, stationADT station){
         strtok(NULL, ";");   // hora de salida, no se usa
         int demora_llegada = atoi(strtok(NULL, ";"));
         int demora_salida = atoi(strtok(NULL, ";"));
-        int hora=atoi(strtok(hora_lleg, ":"));
+        int hora = atoi(strtok(hora_lleg, ":"));
         add_delays(station, id_estacion, demora_llegada, demora_salida, hora);
     }
     fclose(file);

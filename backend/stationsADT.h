@@ -23,10 +23,20 @@ struct q3_row{
     const char * linea;
     const char * estacion;
     const char * tren;
-    const char * llegada;   // "DD/MM/YYYY HH:MM:SS"
+    int dia, mes, anio, hora, min, seg;   // "DD/MM/YYYY HH:MM:SS"
     long long demora;
 };
 
+struct service_q3{
+    size_t station_id;
+    const char * operador;
+    const char * linea;
+    const char * tren;
+    int arrival_delay;
+    int hora;
+    int fecha_operativa;               // aaaammdd
+    int dia, mes, anio, min, seg;      // llegada prevista (la hora va en `hora`)
+};
 
 // Tipo opaco: el front solo maneja el puntero, no ve los campos
 typedef struct stationCDT * stationADT;
@@ -62,5 +72,11 @@ void to_begin_q2(stationADT station);
 int has_next_q2(stationADT station);
 // Devuelve (área, hora) actual y avanza; 24 filas por área. Sin filas: devuelve {0}
 struct q2_row next_q2(stationADT station);
+
+
+
+// Registra el servicio para la query 3.
+// Devuelve 1 si lo procesó, 0 si la estación no existe, -1 si no hay memoria.
+int add_service_q3(stationADT station, const struct service_q3 * service);
 
 #endif

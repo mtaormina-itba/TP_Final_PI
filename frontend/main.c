@@ -36,6 +36,7 @@ static FILE * open_query(const char * csv_name, const char * header, htmlTable t
 }
 
 static void close_query(FILE * file, htmlTable table){
+    
     closeHTMLTable(table);
     fclose(file);
 }
@@ -43,9 +44,8 @@ static void close_query(FILE * file, htmlTable table){
 
 static int write_query_1(stationADT station){
 
-
     htmlTable table = newTable("query1.html", 4, "estacion", "area", "demora_llegada", "demora_salida");
-     FILE * file = open_query("query1.csv", "estacion;area;demora_llegada;demora_salida", table);
+    FILE * file = open_query("query1.csv", "estacion;area;demora_llegada;demora_salida", table);
     if (file == NULL){
         return 0;
     }
@@ -69,7 +69,7 @@ static int write_query_2(stationADT station){
 
     htmlTable table = newTable("query2.html", 5, "area", "hora", "adelantadas", "puntuales", "demoradas");
     FILE * file = open_query("query2.csv", "area;hora;adelantadas;puntuales;demoradas", table);
-    if(file==NULL){
+    if(file == NULL){
         return 0;
     }
     to_begin_q2(station);

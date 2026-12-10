@@ -9,19 +9,16 @@
 struct most_delayed{
     char * operador;
     char * linea;
-    char * estacion;
+    const char * estacion;
     char * tren;
-    char * llegada;         // "DD/MM/YYYY HH:MM:SS"
+    int dia, mes, anio, hora, min, seg;         // "DD/MM/YYYY HH:MM:SS"
     long long demora;
     int fecha_operativa;    // yyyymmdd, solo para desempatar
-    struct most_delayed * next;
     // Demora de llegada: gana la mayor. Si es <= 0, el servicio ni compite.
     // Estación: gana el nombre menor alfabéticamente (strcmp < 0).
     // Tren: gana el identificador menor alfabéticamente (strcmp < 0).
     // Fecha operativa: gana la más reciente, o sea, la mayor.
 };
-
-typedef struct most_delayed * delayed_list;
 
 
 struct station{
@@ -46,7 +43,7 @@ struct areas{
     struct areas* next;
 };
 
-typedef struct areas* lista_areas;
+typedef struct areas * lista_areas;
 
 
 //un vector ordenado a partir de la id ya que el tren solo tiene la id, la menor id en 0, 
@@ -54,6 +51,10 @@ typedef struct areas* lista_areas;
 //ordena el vector con id por qsort para guardar los datos, luego los ordena alfabeticamente para hacer el q1
 struct stationCDT{
     struct station * stations;
+    struct most_delayed * q3;
+    size_t q3_count;
+    size_t q3_capacity;
+    size_t q3_iterator;
     lista_areas areas;
     lista_areas q2_iterator;
     int q2_hora;
@@ -308,3 +309,64 @@ struct q2_row next_q2(stationADT station){
     return row;
 }
 
+// Devuelve la posición del par, o donde habría que insertarlo
+static size_t find_q3(const struct most_delayed * v, size_t n, const char * op, const char * li, int * found){
+    
+    size_t lo = 0, hi = n;
+    while (lo < hi){
+        size_t mid = lo + (hi - lo) / 2;
+        int c = strcmp(v[mid].operador, op);
+        if (c == 0){
+            c = strcmp(v[mid].linea, li);
+        } 
+        if (c == 0){
+            *found = 1;
+            return mid;
+        }
+        if (c < 0){
+            lo = mid + 1;
+        }
+        else{
+            hi = mid;
+        }
+    }
+
+    *found = 0;
+    return lo;
+}
+
+// 1 si el candidato le gana al actual
+static int beats(const struct most_delayed * current, long long demora, const char * estacion, const char * tren, int fecha_op){
+    if (demora != current->demora){
+        return demora > current->demora;
+    }
+    int c = strcmp(estacion, current->estacion);
+    if (c != 0) return c < 0;
+    c = strcmp(tren, current->tren);
+    if (c != 0) return c < 0;
+    return fecha_op > current->fecha_operativa;
+}
+
+static int update_q3(stationADT station, const struct service * s, const char * estacion){
+
+}
+
+int add_service_q3(stationADT station, const struct service_q3 * service){
+
+    if(service->arrival_delay <= 0) return 1;
+    if(station->sorted_by_id == 0){
+        sorter(station);
+    }
+    struct station key;
+    key.id = service->station_id;
+    struct station * aux;
+    aux = bsearch(&key, station->stations, station->count, sizeof(struct station), compare_by_id);
+    if(aux == NULL){
+        return 0;
+    }
+    
+    if (!update_q3(station, service, aux->name)){
+        return -1;
+    }
+    return 1;
+}
