@@ -63,6 +63,8 @@ struct stationCDT{
     size_t capacity; // lugares reservados
     int sorted_by_id; // ordenado por id
     int sorted_by_name; //si esta ordenado por nombre
+    delayed_list delayed;
+
 };
 
 stationADT new_station(void){
