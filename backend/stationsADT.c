@@ -63,7 +63,6 @@ struct stationCDT{
     size_t capacity; // lugares reservados
     int sorted_by_id; // ordenado por id
     int sorted_by_name; //si esta ordenado por nombre
-    delayed_list delayed;
 
 };
 
@@ -168,6 +167,12 @@ void free_station(stationADT station){
     }
     free_rec(station->areas);
     free(station->stations);
+        for(size_t i = 0; i < station->q3_count; i++){
+        free(station->q3[i].operador);
+        free(station->q3[i].linea);
+        free(station->q3[i].tren);
+    }
+    free(station->q3);
     free(station);
 }
 
@@ -349,12 +354,73 @@ static int beats(const struct most_delayed * current, long long demora, const ch
     return fecha_op > current->fecha_operativa;
 }
 
-static int update_q3(stationADT station, const struct service * s, const char * estacion){
+static int update_q3(stationADT station, const struct service_q3 * s, const char * estacion){
+    int found=0;
+    size_t pos=find_q3(station->q3, station->q3_count, s->operador, s->linea, &found);
+    if(found){
+        if(!beats(&station->q3[pos], s->arrival_delay, estacion, s->tren, s->fecha_operativa)){
+            return 1;
+        }
+        char * aux=strdup(s->tren);
+        if(aux==NULL){
+            return 0;
+        }
+        free(station->q3[pos].tren);
+        station->q3[pos].tren=aux;
+        station->q3[pos].demora=s->arrival_delay;
+        station->q3[pos].anio=s->anio;
+        station->q3[pos].mes=s->mes;
+        station->q3[pos].dia=s->dia;
+        station->q3[pos].hora=s->hora;
+        station->q3[pos].min=s->min;
+        station->q3[pos].seg=s->seg;
+        station->q3[pos].fecha_operativa=s->fecha_operativa;
+        station->q3[pos].estacion=estacion;
+        return 1;   
+    }
+    if(station->q3_count==station->q3_capacity){
+        struct most_delayed *aux=realloc( station->q3 ,(station->q3_capacity+BLOQUE)*sizeof(struct most_delayed));
+        if(aux==NULL){
+            return 0;
+        }
+        station->q3=aux;
+        station->q3_capacity+=BLOQUE;
 
+    }
+
+    char *op = strdup(s->operador);
+    char *li = strdup(s->linea);
+    char *tr = strdup(s->tren);
+    if(op == NULL || li == NULL || tr == NULL){
+        free(op);
+        free(li);
+        free(tr);
+        return 0;
+    }
+    for(size_t i = station->q3_count; i > pos; i--){
+        station->q3[i] = station->q3[i - 1];
+    }
+    struct most_delayed * new = &station->q3[pos];
+    new->operador = op;
+    new->linea = li;
+    new->tren = tr;
+    new->estacion = estacion;
+    new->demora = s->arrival_delay;
+    new->fecha_operativa = s->fecha_operativa;
+    new->dia = s->dia;
+    new->mes = s->mes;
+    new->anio = s->anio;
+    new->hora = s->hora;
+    new->min = s->min;
+    new->seg = s->seg;
+    station->q3_count++;
+    return 1;
 }
 
 int add_service_q3(stationADT station, const struct service_q3 * service){
-
+    if(station==NULL || station->count==0){
+        return 0;
+    }
     if(service->arrival_delay <= 0) return 1;
     if(station->sorted_by_id == 0){
         sorter(station);
@@ -366,9 +432,41 @@ int add_service_q3(stationADT station, const struct service_q3 * service){
     if(aux == NULL){
         return 0;
     }
-    
     if (!update_q3(station, service, aux->name)){
         return -1;
     }
     return 1;
 }
+void to_begin_q3(stationADT station){
+    if(station == NULL){
+        return;
+    }
+    station->q3_iterator = 0;
+}
+
+int has_next_q3(stationADT station){
+    return station != NULL && station->q3_iterator < station->q3_count;
+}
+
+struct q3_row next_q3(stationADT station){
+    if(!has_next_q3(station)){
+        struct q3_row row = {0};
+        return row;
+    }
+    struct most_delayed * current = &station->q3[station->q3_iterator++];
+    struct q3_row row = {
+        .operador = current->operador,
+        .linea = current->linea,
+        .estacion = current->estacion,
+        .tren = current->tren,
+        .dia = current->dia,
+        .mes = current->mes,
+        .anio = current->anio,
+        .hora = current->hora,
+        .min = current->min,
+        .seg = current->seg,
+        .demora = current->demora
+    };
+    return row;
+}
+

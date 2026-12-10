@@ -89,6 +89,27 @@ static int write_query_2(stationADT station){
 }
 
 
+static int write_query_3(stationADT station){
+    htmlTable table = newTable("query3.html", 6, "operador", "linea", "estacion", "tren", "llegada", "demora_llegada");
+    FILE * file = open_query("query3.csv", "operador;linea;estacion;tren;llegada;demora_llegada", table);
+    if(file == NULL){
+        return 0;
+    }
+    to_begin_q3(station);
+    while(has_next_q3(station)){
+        struct q3_row row = next_q3(station);
+        char llegada[24], demora[24];
+        snprintf(llegada, sizeof(llegada), "%02d/%02d/%04d %02d:%02d:%02d",
+                 row.dia, row.mes, row.anio, row.hora, row.min, row.seg);
+        snprintf(demora, sizeof(demora), "%lld", row.demora);
+        fprintf(file, "%s;%s;%s;%s;%s;%s\n", row.operador, row.linea, row.estacion, row.tren, llegada, demora);
+        addHTMLRow(table, row.operador, row.linea, row.estacion, row.tren, llegada, demora);
+    }
+    close_query(file, table);
+    return 1;
+}
+
+
 int main(int count, char * paths[]){
     if (count != 3){
         fprintf(stderr, "Error: Metodo de uso: ejecutable estaciones.csv trenes.csv\n");
@@ -116,6 +137,12 @@ int main(int count, char * paths[]){
         ok = write_query_2(station);
         if (!ok){
             fprintf(stderr, "Error: No se pudo procesar el query 2\n");
+        }
+    }
+    if (ok){
+        ok = write_query_3(station);
+        if (!ok){
+            fprintf(stderr, "Error: No se pudo procesar el query 3\n");
         }
     }
 

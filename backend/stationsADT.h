@@ -79,4 +79,13 @@ struct q2_row next_q2(stationADT station);
 // Devuelve 1 si lo procesó, 0 si la estación no existe, -1 si no hay memoria.
 int add_service_q3(stationADT station, const struct service_q3 * service);
 
+
+// Se posiciona en la primera fila (orden operador, luego línea)
+void to_begin_q3(stationADT station);
+// 1 si quedan filas, 0 si no
+int has_next_q3(stationADT station);
+// Devuelve la fila actual y avanza. Sin filas: devuelve {0}
+struct q3_row next_q3(stationADT station);
+
+
 #endif
