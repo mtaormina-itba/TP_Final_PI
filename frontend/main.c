@@ -1,7 +1,7 @@
 #if defined(BE) && defined(CH)
-    #error "Definir solo uno: -DBE o -DCH"
+    #error "Definir solo uno: -D BE o -D CH"
 #elif !defined(BE) && !defined(CH)
-    #error "Falta definir el pais: compilar con -DBE o -DCH"
+    #error "Falta definir el pais: compilar con -D BE o -D CH"
 #endif
 
 #include <stdio.h>

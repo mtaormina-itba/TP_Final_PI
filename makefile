@@ -1,19 +1,21 @@
 CC = gcc
-CFLAGS = -pedantic -std=c23 -Wall -Wextra -fsanitize=address -g -Ibackend -Ifrontend -Ifrontend/CTABLE
+CFLAGS = -pedantic -std=c23 -Wall -Wextra -fsanitize=address -g -I backend -I frontend -I frontend/CTABLE
 
 BACKEND = backend/stationsADT.c
 
 CTABLE = frontend/CTABLE/htmlTable.c
 
+COMMON = frontend/main.c frontend/csvUtils.c
+
 all: trainsCH trainsBE
 
-trainsCH: frontend/main.c frontend/readerCH.c $(BACKEND) $(CTABLE) backend/*.h frontend/*.h
-	$(CC) $(CFLAGS) -DCH frontend/main.c frontend/readerCH.c $(BACKEND) $(CTABLE) -o $@
+trainsCH: $(COMMON) frontend/readerCH.c $(BACKEND) $(CTABLE) backend/*.h frontend/*.h
+	$(CC) $(CFLAGS) -D CH $(COMMON) frontend/readerCH.c $(BACKEND) $(CTABLE) -o $@
 
-trainsBE: frontend/main.c frontend/readerBE.c $(BACKEND) $(CTABLE) backend/*.h frontend/*.h
-	$(CC) $(CFLAGS) -DBE frontend/main.c frontend/readerBE.c $(BACKEND) $(CTABLE) -o $@
+trainsBE: $(COMMON) frontend/readerBE.c $(BACKEND) $(CTABLE) backend/*.h frontend/*.h
+	$(CC) $(CFLAGS) -D BE $(COMMON) frontend/readerBE.c $(BACKEND) $(CTABLE) -o $@
 
 clean:
-	rm -f trainsCH trainsBE
+	rm -f trainsCH trainsBE query*.csv query*.html
 
 .PHONY: all clean
