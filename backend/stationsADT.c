@@ -469,4 +469,3 @@ struct q3_row next_q3(stationADT station){
     };
     return row;
 }
-
