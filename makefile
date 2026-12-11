@@ -7,12 +7,12 @@ CTABLE = frontend/CTABLE/htmlTable.o
 
 COMMON = frontend/main.c frontend/csvutils.c
 
-all: trainsch trainsbe
+all: trainsCH trainsBE
 
-trainsch: $(COMMON) frontend/readerch.c $(BACKEND) $(CTABLE) backend/*.h frontend/*.h
+trainsCH: $(COMMON) frontend/readerch.c $(BACKEND) $(CTABLE) backend/*.h frontend/*.h
 	$(CC) $(CFLAGS) -D CH $(COMMON) frontend/readerch.c $(BACKEND) $(CTABLE) -o $@
 
-trainsbe: $(COMMON) frontend/readerbe.c $(BACKEND) $(CTABLE) backend/*.h frontend/*.h
+trainsBE: $(COMMON) frontend/readerbe.c $(BACKEND) $(CTABLE) backend/*.h frontend/*.h
 	$(CC) $(CFLAGS) -D BE $(COMMON) frontend/readerbe.c $(BACKEND) $(CTABLE) -o $@
 
 # CTable es de la catedra, no podemos modificar, asumimos que no deberia fallar al ser dado por la catedra
@@ -21,6 +21,6 @@ $(CTABLE): frontend/CTABLE/htmlTable.c frontend/CTABLE/htmlTable.h
 	$(CC) $(CFLAGS) -Wno-sign-compare -c frontend/CTABLE/htmlTable.c -o $@
 
 clean:
-	rm -f trainsch trainsbe $(CTABLE) query*.csv query*.html
+	rm -f trainsCH trainsBE $(CTABLE) query*.csv query*.html
 
 .PHONY: all clean

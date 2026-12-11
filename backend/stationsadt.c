@@ -313,7 +313,7 @@ static void skip_services_0(stationADT station)
     }
 }
 
-// para iniciar iterador de q1
+// para iniciar iterador de q1 el cual se recorrera alfabeticamente
 void to_begin_q1(stationADT station)
 {
     if (station == NULL)
@@ -338,7 +338,7 @@ int has_next_q1(stationADT station)
     return station != NULL && station->indexq1_iterator < station->count;
 }
 
-// siguiente de q1
+// siguiente de q1 y skippea las estaciones con servicios 0
 struct q1_row next_q1(stationADT station)
 {
 
@@ -441,10 +441,14 @@ static int beats(const struct most_delayed *current, long long demora, const cha
     }
     int c = strcmp(estacion, current->estacion);
     if (c != 0)
+    {
         return c < 0;
+    }
     c = strcmp(tren, current->tren);
     if (c != 0)
+    {
         return c < 0;
+    }
     return fecha_op > current->fecha_operativa;
 }
 
@@ -527,7 +531,9 @@ int add_service_q3(stationADT station, const struct service_q3 *service)
         return 0;
     }
     if (service->arrival_delay <= 0)
+    {
         return 1;
+    }
     if (station->sorted_by_id == 0)
     {
         sorter(station);

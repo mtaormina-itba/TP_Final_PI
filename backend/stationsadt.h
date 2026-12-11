@@ -43,7 +43,7 @@ struct service_q3
     const char *operador;
     const char *linea;
     const char *tren;
-    int arrival_delay;
+    long long arrival_delay;
     int hora;
     int fecha_operativa;          // aaaammdd
     int dia, mes, anio, min, seg; // llegada prevista (la hora va en `hora`)
@@ -66,13 +66,13 @@ int add_delays(stationADT station, size_t id, long long arrival_delay, long long
 // Libera todo. Acepta NULL.
 void free_station(stationADT station);
 
-// Ordena por nombre y se posiciona al principio
+// para iniciar iterador de q1 el cual se recorrera alfabeticamente
 void to_begin_q1(stationADT station);
 
 // Devuelve 1 si quedan filas, 0 si no
 int has_next_q1(stationADT station);
 
-// Devuelve la fila actual y avanza. Precondición: has_next_q1 dio 1
+// Devuelve la fila actual y avanza y skippea las estaciones con 0 servicios, devuelve {0} si has_next==0
 struct q1_row next_q1(stationADT station);
 
 // Se posiciona en la primera área (orden alfabético), hora 0

@@ -10,7 +10,7 @@ Se resuelven las queries 1, 2 y 3 (primera fecha, grupo de 2 integrantes).
 ## Estructura del proyecto
 
 ### `backend/`
-- `stationsADT.h` / `stationsADT.c`: TAD que almacena las estaciones y acumula
+- `stationsadt.h` / `stationsadt.c`: TAD que almacena las estaciones y acumula
   los datos de cada query. No conoce el formato de los archivos ni llama al frontend.
   - Estaciones en un vector dinámico ordenado por id (búsqueda con `bsearch`).
   - Query 1: demoras de llegada y salida acumuladas por estación.
@@ -22,9 +22,9 @@ Se resuelven las queries 1, 2 y 3 (primera fecha, grupo de 2 integrantes).
 ### `frontend/`
 - `main.c`: valida los argumentos, invoca a los readers y escribe los archivos
   de salida. El país se elige al compilar con `-D CH` o `-D BE`.
-- `readerCH.h` / `readerCH.c`: lectura de los CSV de Suiza.
-- `readerBE.h` / `readerBE.c`: lectura de los CSV de Bélgica.
-- `csvUtils.h` / `csvUtils.c`: separación de una línea en campos, común a ambos readers.
+- `readerch.h` / `readerch.c`: lectura de los CSV de Suiza.
+- `readerbe.h` / `readerbe.c`: lectura de los CSV de Bélgica.
+- `csvutils.h` / `csvutils.c`: separación de una línea en campos, común a ambos readers.
 
 ### `frontend/CTABLE/`
 - `htmlTable.h` / `htmlTable.c`: biblioteca de la cátedra para generar tablas HTML,
@@ -58,7 +58,9 @@ Ejemplo:
 Los nombres de los archivos no son fijos: se toman de los argumentos.
 
 ## Salida
-Se generan en el directorio actual:
+Los archivos se generan en el directorio desde el que se invoca el programa.
+Para que queden en el mismo directorio que el ejecutable, como pide el enunciado,
+hay que ejecutarlo desde esa carpeta (por ejemplo, `./trainsCH ...`).
 
 | Query | Archivos | Contenido |
 |-------|----------|-----------|
