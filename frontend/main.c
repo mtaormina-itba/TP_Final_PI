@@ -1,3 +1,8 @@
+/*
+el main del programa, los ifdef son para definir que pais se desea utilizar
+envia los datos que se deben enviar a el stationsADT
+*/
+
 #if defined(BE) && defined(CH)
     #error "Definir solo uno: -D BE o -D CH"
 #elif !defined(BE) && !defined(CH)
@@ -20,7 +25,7 @@
 #endif
 
 
-
+ 
 // Abre el CSV y escribe el header. Si algo falla, cierra la tabla y devuelve NULL.
 static FILE * open_query(const char * csv_name, const char * header, htmlTable table){
     if (table == NULL){
@@ -34,14 +39,14 @@ static FILE * open_query(const char * csv_name, const char * header, htmlTable t
     fprintf(file, "%s\n", header);
     return file;
 }
-
+//cierra la creacion de archivo csv de su respectivo query
 static void close_query(FILE * file, htmlTable table){
     
     closeHTMLTable(table);
     fclose(file);
 }
 
-
+//escribe los datos de query 1 en html y csv
 static int write_query_1(stationADT station){
 
     htmlTable table = newTable("query1.html", 4, "estacion", "area", "demora_llegada", "demora_salida");
@@ -63,7 +68,7 @@ static int write_query_1(stationADT station){
     close_query(file, table);
     return 1;
 }
-
+//escribe los datos de query 2 en csv y html
 static int write_query_2(stationADT station){
 
 
@@ -88,7 +93,7 @@ static int write_query_2(stationADT station){
     return 1;
 }
 
-
+//escrube los datos de query 3 en su csv y html
 static int write_query_3(stationADT station){
     htmlTable table = newTable("query3.html", 6, "operador", "linea", "estacion", "tren", "llegada", "demora_llegada");
     FILE * file = open_query("query3.csv", "operador;linea;estacion;tren;llegada;demora_llegada", table);
@@ -109,7 +114,7 @@ static int write_query_3(stationADT station){
     return 1;
 }
 
-
+//el main que decide cuales son los archivos a usar y envia los datos
 int main(int count, char * paths[]){
     if (count != 3){
         fprintf(stderr, "Error: Metodo de uso: ejecutable estaciones.csv trenes.csv\n");

@@ -1,3 +1,10 @@
+/*
+stationsADT realiza la ejecucion de las funciones 
+definidas en el .h para el manejo de datos de los csv
+
+*/
+
+
 #include <stdlib.h>
 #include <string.h>
 #include "stationsADT.h"
@@ -5,7 +12,7 @@
 #define BLOQUE 100
 
 
-
+//struct para el manejo de datos de la query 3
 struct most_delayed{
     char * operador;
     char * linea;
@@ -20,7 +27,8 @@ struct most_delayed{
     // Fecha operativa: gana la más reciente, o sea, la mayor.
 };
 
-
+//struct de las estaciones donde se guarda en el heap
+//luego se libera
 struct station{
     size_t id;
     char * name;
@@ -29,14 +37,14 @@ struct station{
     long long departure_delay;
     size_t services;
 };
-
+//contador de los delays para query 2
 struct delays_count{
     int early;
     int in_time;
     int late;
 };
 
-
+// struct para query 2, con un vector de 24 elementos para cada hora
 struct areas{
     char * nombre_area;
     struct delays_count *horas; // horas[24]
@@ -65,13 +73,13 @@ struct stationCDT{
     int sorted_by_name; //si esta ordenado por nombre
 
 };
-
+//crea nueva estacion
 stationADT new_station(void){
     
     return calloc(1, sizeof(struct stationCDT));
 }
 
-
+// agrega un area de manera recursiva 
 
 static lista_areas add_area_rec(lista_areas areas, const char* area_name, int *ok){
     int c = 0;
@@ -101,7 +109,7 @@ static lista_areas add_area_rec(lista_areas areas, const char* area_name, int *o
 }
 
 
-
+//agrega una estacion, la envia add_rec
 
 int add_station(stationADT station, size_t id, const char * name, const char * area){
     if(station == NULL || name == NULL || area == NULL){
@@ -146,7 +154,7 @@ int add_station(stationADT station, size_t id, const char * name, const char * a
 
 
 
-
+//libera recursivamente
 static void free_rec(lista_areas area){
     if(area == NULL){
         return;
@@ -156,7 +164,7 @@ static void free_rec(lista_areas area){
     free(area->nombre_area);
     free(area);
 }
-
+//libera la estacion
 void free_station(stationADT station){
     if(station == NULL){
         return;
@@ -183,7 +191,7 @@ static int compare_by_id(const void *a, const void *b) {
     if (s1->id < s2->id) return -1;
     return 0;
 }
-
+// sorts the stations by id
 static void sorter(stationADT station){
     
     if(station->count > 0){
@@ -192,7 +200,7 @@ static void sorter(stationADT station){
     station->sorted_by_id = 1;
     station->sorted_by_name = 0;
 }
-
+//agrega los delays de query 2 de manera recursiva
 static void add_delays_q2_rec(lista_areas area, const char * nombre_area, long long arrival_delay, int hora){
     
     int c = 0;
@@ -207,7 +215,7 @@ static void add_delays_q2_rec(lista_areas area, const char * nombre_area, long l
     }
     add_delays_q2_rec(area->next, nombre_area, arrival_delay, hora);
 }
-
+//agrega los delays para query 1, sumando los segundos y query 2 para el add_delays_q2_rec
  int add_delays(stationADT station, size_t id, long long arrival_delay, long long departure_delay, int hora){
     if(station == NULL || station->count == 0 || (hora < 0 || hora >= 24)){
         return 0;
@@ -229,20 +237,20 @@ static void add_delays_q2_rec(lista_areas area, const char * nombre_area, long l
     add_delays_q2_rec(station->areas, aux->area, arrival_delay, hora);
     return 1;
 }
-
+//compara por nombre los strings a, b
 static int compare_by_name(const void *a, const void *b) {
     const struct station *s1 = a, *s2 = b;
     return strcmp(s1->name, s2->name);
 }
 
 
-
+//skip services if they have 0 services
 static void skip_services_0(stationADT station){
     while(station->indexq1_iterator<station->count && station->stations[station->indexq1_iterator].services == 0){
         station->indexq1_iterator += 1;
     }
 }
-
+//para iniciar iterador de q1
 void to_begin_q1(stationADT station){
     if(station == NULL){
         return;
@@ -256,12 +264,12 @@ void to_begin_q1(stationADT station){
     station->indexq1_iterator = 0;
     skip_services_0(station);
 }
-
+//si hay siguiente de q1
 int has_next_q1(stationADT station){
     
     return station != NULL && station->indexq1_iterator < station->count;
 }
-
+//siguiente de q1
 struct q1_row next_q1(stationADT station){
     
     if (!has_next_q1(station)){
@@ -281,7 +289,7 @@ struct q1_row next_q1(stationADT station){
 }
 
 
-
+//iniciar iterador de q2
 void to_begin_q2(stationADT station){
     if(station == NULL){
         return;
@@ -289,11 +297,11 @@ void to_begin_q2(stationADT station){
     station->q2_iterator = station->areas;
     station->q2_hora = 0;
 }
-
+//si hay siguiente de q2
 int has_next_q2(stationADT station){
     return station !=NULL && station->q2_iterator!=NULL;
 }
-
+//siguiente de q2
 struct q2_row next_q2(stationADT station){
     if(!has_next_q2(station)){
         struct q2_row row = {0};
@@ -353,7 +361,7 @@ static int beats(const struct most_delayed * current, long long demora, const ch
     if (c != 0) return c < 0;
     return fecha_op > current->fecha_operativa;
 }
-
+//actualiza el que aparece en q3 como mayor delay
 static int update_q3(stationADT station, const struct service_q3 * s, const char * estacion){
     int found=0;
     size_t pos=find_q3(station->q3, station->q3_count, s->operador, s->linea, &found);
@@ -416,7 +424,7 @@ static int update_q3(stationADT station, const struct service_q3 * s, const char
     station->q3_count++;
     return 1;
 }
-
+//agrega un servicio de q3
 int add_service_q3(stationADT station, const struct service_q3 * service){
     if(station==NULL || station->count==0){
         return 0;
@@ -437,17 +445,18 @@ int add_service_q3(stationADT station, const struct service_q3 * service){
     }
     return 1;
 }
+//inicia iterador de q3
 void to_begin_q3(stationADT station){
     if(station == NULL){
         return;
     }
     station->q3_iterator = 0;
 }
-
+//si hay siguiente de q3
 int has_next_q3(stationADT station){
     return station != NULL && station->q3_iterator < station->q3_count;
 }
-
+//siguiente de q3 y avanza 
 struct q3_row next_q3(stationADT station){
     if(!has_next_q3(station)){
         struct q3_row row = {0};

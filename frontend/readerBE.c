@@ -1,3 +1,9 @@
+/*
+el reader de belgica, extrae los datos de el csv de belgica y los pasa a el tad
+
+*/
+
+
 #include "readerBE.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -5,6 +11,7 @@
 #include "csvUtils.h"
 
 // "10APR2024" -> dia, mes, anio. Devuelve 0 si el mes no es valido.
+//separa la fecha en dia mes año, devuelve 0 si invalido
 static int parse_date_BE(const char * s, int * dia, int * mes, int * anio){
     const char * meses = "JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC";
     *dia = atoi(s);
@@ -21,7 +28,7 @@ static int parse_date_BE(const char * s, int * dia, int * mes, int * anio){
 #define CAMPOS_BE 11
 #define CAMPOS_EST_BE 4
 
-
+//lee las estaciones de belgica y guarda sus datos en variables para enviar al tad
 int reader_stations_BE(const char * path, stationADT station){
     FILE * file = fopen(path , "r");
     if (file == NULL){
@@ -42,7 +49,7 @@ int reader_stations_BE(const char * path, stationADT station){
     fclose(file);
     return ok;
 }
-
+//lee los datos de los trenes en belgica y los envia al tad
 int reader_trains_BE(const char * path, stationADT station){
     FILE * file = fopen(path, "r");
     if(file == NULL){

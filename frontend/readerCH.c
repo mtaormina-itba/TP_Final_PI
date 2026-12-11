@@ -1,3 +1,11 @@
+/*
+el reader de belgica, extrae los datos de el csv de suiza y los pasa a el tad
+
+*/
+
+
+
+
 #include "readerCH.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -6,7 +14,7 @@
 
 #define CAMPOS_EST_CH 5
 #define CAMPOS_CH 9
-
+//lee las estaciones de suiza y las pasa al tad para el manejo de datos
 int reader_stations_CH(const char * path, stationADT station){
     FILE * file = fopen(path, "r");
     if(file == NULL){
@@ -25,7 +33,7 @@ int reader_stations_CH(const char * path, stationADT station){
     fclose(file);
     return ok;
 }
-
+//lee los trenes de suiza y se los pasa al tad
 int reader_trains_CH(const char * path, stationADT station){
     FILE * file = fopen(path, "r");
     if(file == NULL){
