@@ -1,10 +1,8 @@
 /*
-* csvutils.c: 
+* csvutils.c: funcion de cortar por partes cada renglon
 * Autores: Martín Taormina, Francisco Waterloo
 * Versión: 1.0
 * Fecha: diciembre de 2026
-
-funcion de cortar por partes cada renglon
 */
 
 #include "csvutils.h"

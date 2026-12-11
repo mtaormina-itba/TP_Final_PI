@@ -1,9 +1,9 @@
 /*
-* stationsadt.h: Sostiene las declaraciones de las funciones principales de stationsadt.c
-* Autores: Martín Taormina, Francisco Waterloo
-* Versión: 1.0
-* Fecha: diciembre de 2026
-*/
+ * stationsadt.h: Sostiene las declaraciones de las funciones principales de stationsadt.c
+ * Autores: Martín Taormina, Francisco Waterloo
+ * Versión: 1.0
+ * Fecha: diciembre de 2026
+ */
 
 #ifndef TRAIN_DELAYS_ADT_H
 #define TRAIN_DELAYS_ADT_H
@@ -77,8 +77,10 @@ struct q1_row next_q1(stationADT station);
 
 // Se posiciona en la primera área (orden alfabético), hora 0
 void to_begin_q2(stationADT station);
+
 // 1 si quedan filas, 0 si no
 int has_next_q2(stationADT station);
+
 // Devuelve (área, hora) actual y avanza; 24 filas por área. Sin filas: devuelve {0}
 struct q2_row next_q2(stationADT station);
 
@@ -88,8 +90,10 @@ int add_service_q3(stationADT station, const struct service_q3 *service);
 
 // Se posiciona en la primera fila (orden operador, luego línea)
 void to_begin_q3(stationADT station);
+
 // 1 si quedan filas, 0 si no
 int has_next_q3(stationADT station);
+
 // Devuelve la fila actual y avanza. Sin filas: devuelve {0}
 struct q3_row next_q3(stationADT station);
 
