@@ -35,7 +35,7 @@ Se resuelven las queries 1, 2 y 3 (primera fecha, grupo de 2 integrantes).
 - `.gitignore`: excluye ejecutables, objetos, CSV y archivos de salida.
 
 ## Requisitos
-- Linux, `gcc` con soporte de `-std=c23` (versión 13 o superior).
+- Linux, `gcc` con soporte de `-std=c23` (versión 14 o superior).
 
 ## Compilación
     make            # genera trainsCH y trainsBE

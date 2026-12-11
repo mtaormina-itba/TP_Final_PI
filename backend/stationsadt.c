@@ -1,16 +1,17 @@
 /*
-* stationsadt.c: TAD que guarda las estaciones y acumula los datos de las 
-* queries 1, 2 y 3. Realiza la ejecucion de las funciones definidas en el .h para el manejo de datos de los csv.
-* Autores: Martín Taormina, Francisco Waterloo
-* Versión: 1.0
-* Fecha: 11 diciembre de 2026
-*/
+ * stationsadt.c: TAD que guarda las estaciones y acumula los datos de las
+ * queries 1, 2 y 3. Realiza la ejecucion de las funciones definidas en el .h para el manejo de datos de los csv.
+ * Autores: Martín Taormina, Francisco Waterloo
+ * Versión: 1.0
+ * Fecha: 11 diciembre de 2026
+ */
 
 #include <stdlib.h>
 #include <string.h>
 #include "stationsadt.h"
 
 #define BLOQUE 100
+#define HORAS_DIA 24
 
 // struct para el manejo de datos de la query 3
 struct most_delayed
@@ -90,7 +91,11 @@ static lista_areas add_area_rec(lista_areas areas, const char *area_name, int *o
 {
 
     int c = 0;
-    if (areas == NULL || (c = strcmp(areas->nombre_area, area_name)) > 0)
+    if (areas != NULL)
+    {
+        c = strcmp(areas->nombre_area, area_name);
+    }
+    if (areas == NULL || c > 0)
     {
         lista_areas aux = calloc(1, sizeof(struct areas));
         if (aux == NULL)
@@ -98,7 +103,7 @@ static lista_areas add_area_rec(lista_areas areas, const char *area_name, int *o
             return areas;
         }
         aux->nombre_area = strdup(area_name);
-        aux->horas = calloc(24, sizeof(struct delays_count));
+        aux->horas = calloc(HORAS_DIA, sizeof(struct delays_count));
         if (aux->horas == NULL || aux->nombre_area == NULL)
         {
             free(aux->horas);
@@ -278,12 +283,12 @@ static void add_delays_q2_rec(lista_areas area, const char *nombre_area, long lo
 int add_delays(stationADT station, size_t id, long long arrival_delay, long long departure_delay, int hora)
 {
 
-    if (station == NULL || station->count == 0 || (hora < 0 || hora >= 24))
+    if (station == NULL || station->count == 0 || (hora < 0 || hora >= HORAS_DIA))
     {
 
         return 0;
     }
-    if (station->sorted_by_id == 0)
+    if (!station->sorted_by_id)
     {
 
         sorter(station);
@@ -400,7 +405,7 @@ struct q2_row next_q2(stationADT station)
         .in_time = current->horas[h].in_time,
         .late = current->horas[h].late};
     station->q2_hora++;
-    if (station->q2_hora == 24)
+    if (station->q2_hora == HORAS_DIA)
     {
         station->q2_iterator = current->next;
         station->q2_hora = 0;
@@ -542,7 +547,7 @@ int add_service_q3(stationADT station, const struct service_q3 *service)
     {
         return 1;
     }
-    if (station->sorted_by_id == 0)
+    if (!station->sorted_by_id)
     {
         sorter(station);
     }

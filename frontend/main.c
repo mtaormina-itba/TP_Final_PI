@@ -43,6 +43,7 @@ static FILE *open_query(const char *csv_name, const char *header, htmlTable tabl
     fprintf(file, "%s\n", header);
     return file;
 }
+
 // cierra la creacion de archivo csv de su respectivo query
 static void close_query(FILE *file, htmlTable table)
 {
@@ -76,6 +77,7 @@ static int write_query_1(stationADT station)
     close_query(file, table);
     return 1;
 }
+
 // escribe los datos de query 2 en csv y html
 static int write_query_2(stationADT station)
 {

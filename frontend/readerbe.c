@@ -1,9 +1,9 @@
 /*
-* readerbe.c: el reader de belgica, extrae los datos de el csv de belgica y los pasa a el tad
-* Autores: Martín Taormina, Francisco Waterloo
-* Versión: 1.0
-* Fecha: diciembre de 2026
-*/
+ * readerbe.c: el reader de belgica, extrae los datos de el csv de belgica y los pasa a el tad
+ * Autores: Martín Taormina, Francisco Waterloo
+ * Versión: 1.0
+ * Fecha: diciembre de 2026
+ */
 
 #include "readerbe.h"
 #include <stdio.h>
@@ -13,7 +13,6 @@
 
 #define CAMPOS_BE 11
 #define CAMPOS_EST_BE 4
-
 
 // "10APR2024" -> dia, mes, anio. Devuelve 0 si el mes no es valido.
 // separa la fecha en dia mes año, devuelve 0 si invalido
@@ -47,17 +46,20 @@ int reader_stations_BE(const char *path, stationADT station)
     while (ok && fgets(renglon, sizeof(renglon), file) != NULL)
     {
         char *campos[CAMPOS_EST_BE];
-        char *guion = NULL;
-        if (split(renglon, campos, CAMPOS_EST_BE) == CAMPOS_EST_BE && // linea rota: se ignora
-            (guion = strchr(campos[2], '-')) != NULL)
-        { // "5-Charleroi" -> "Charleroi"
-            size_t id_estacion = strtoul(campos[0], NULL, 10);
-            ok = add_station(station, id_estacion, campos[1], guion + 1);
+        if (split(renglon, campos, CAMPOS_EST_BE) == CAMPOS_EST_BE)
+        {
+            char *guion = strchr(campos[2], '-'); // "5-Charleroi" -> "Charleroi"
+            if (guion != NULL)
+            {
+                size_t id_estacion = strtoul(campos[0], NULL, 10);
+                ok = add_station(station, id_estacion, campos[1], guion + 1);
+            }
         }
     }
     fclose(file);
     return ok;
 }
+
 // lee los datos de los trenes en belgica y los envia al tad
 int reader_trains_BE(const char *path, stationADT station)
 {
