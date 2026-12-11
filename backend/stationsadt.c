@@ -257,10 +257,18 @@ static void add_delays_q2_rec(lista_areas area, const char *nombre_area, long lo
     }
     if (c == 0)
     {
-
-        area->horas[hora].early += (arrival_delay < 0);
-        area->horas[hora].in_time += (arrival_delay == 0);
-        area->horas[hora].late += (arrival_delay > 0);
+        if (arrival_delay < 0)
+        {
+            area->horas[hora].early++;
+        }
+        else if (arrival_delay == 0)
+        {
+            area->horas[hora].in_time++;
+        }
+        else
+        {
+            area->horas[hora].late++;
+        }
         return;
     }
     add_delays_q2_rec(area->next, nombre_area, arrival_delay, hora);
