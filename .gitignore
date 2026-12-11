@@ -6,6 +6,6 @@ __MACOSX
 *.o
 *.exe
 *.pdf
-trainsBE
-trainsCH
+trainsbe
+trainsch
 *.html
